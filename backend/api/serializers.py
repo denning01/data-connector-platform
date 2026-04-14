@@ -157,10 +157,16 @@ class ExportFileSerializer(serializers.ModelSerializer):
         )
 
     def get_file_url(self, obj: ExportFile) -> str:
-        request = self.context.get("request")
-        if request and obj.file_path:
-            return request.build_absolute_uri(obj.file_path.url)
-        return ""
+        if not obj.file_path:
+            return ""
+        import os as _os
+        api_base = _os.environ.get("NEXT_PUBLIC_API_URL", "").rstrip("/")
+        if not api_base:
+            request = self.context.get("request")
+            if request:
+                return request.build_absolute_uri(obj.file_path.url)
+            return ""
+        return f"{api_base}{obj.file_path.url}"
 
     def get_shared_with_usernames(self, obj: ExportFile) -> list[str]:
         return list(obj.shared_with.values_list("username", flat=True))

@@ -124,7 +124,7 @@ class ExportFile(models.Model):
     shared_with = models.ManyToManyField(
         User, blank=True, related_name="shared_export_files"
     )
-    file_path = models.FileField(upload_to="exports/")
+    file_path = models.FileField(upload_to="")
     file_format = models.CharField(max_length=10, choices=FORMAT_CHOICES, default="json")
     source_connection_name = models.CharField(max_length=255, blank=True)
     source_db_type = models.CharField(max_length=50, blank=True)

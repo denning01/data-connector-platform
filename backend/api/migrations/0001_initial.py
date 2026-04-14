@@ -74,7 +74,7 @@ class Migration(migrations.Migration):
             name='ExportFile',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('file_path', models.FileField(upload_to='exports/')),
+                ('file_path', models.FileField(upload_to='')),
                 ('file_format', models.CharField(choices=[('json', 'JSON'), ('csv', 'CSV')], default='json', max_length=10)),
                 ('source_connection_name', models.CharField(blank=True, max_length=255)),
                 ('source_db_type', models.CharField(blank=True, max_length=50)),
